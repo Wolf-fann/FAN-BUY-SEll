@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAN BUY AND SELL - Ecommerce Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#home" class="logo">
+                    🛒 FAN BUY AND SELL
+                </a>
+                
+                <div class="search-container">
+                    <form class="search-form" onsubmit="return false;">
+                        <input type="text" class="search-input" placeholder="Search products, categories, locations...">
+                        <button type="submit">🔍 Search</button>
+                    </form>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#home" class="nav-link">Categories</a></li>
+                    <li><a href="#home" class="nav-link">About</a></li>
+                    <li id="auth-links">
+                        <a href="#login" class="nav-link">Login</a>
+                        <a href="#signup" class="nav-link">Sign Up</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Welcome to FAN BUY AND SELL</h1>
+                <p>Your trusted online marketplace for buying and selling quality products in Uganda</p>
+                <a href="#products" class="hero-btn">Start Shopping Now</a>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section" id="products">
+            <div class="container">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="products-grid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Product Detail Page -->
+    <div id="product-detail-page" class="page" style="display: none;">
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-detail-container">
+                    <!-- Product details will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page" style="display: none;">
+        <div class="container">
+            <div class="auth-container">
+                <h1>Login to Your Account</h1>
+                <form class="auth-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+                <div class="auth-links">
+                    <p>Don't have an account? <a href="#signup">Sign Up</a></p>
+                    <p style="margin-top: 10px;"><small>Admin: admin@fanbuyandsell.com / admin123</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="page" style="display: none;">
+        <div class="container">
+            <div class="auth-container">
+                <h1>Create Your Account</h1>
+                <form class="auth-form" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm-password">Confirm Password</label>
+                        <input type="password" id="signup-confirm-password" required placeholder="Confirm your password">
+                    </div>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <div class="auth-links">
+                    <p>Already have an account? <a href="#login">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Page -->
+    <div id="admin-page" class="page" style="display: none;">
+        <div class="container">
+            <div class="admin-dashboard">
+                <div class="admin-header">
+                    <h1>📊 Admin Dashboard</h1>
+                    <a href="#home" class="back-btn">← Back to Site</a>
+                </div>
+
+                <!-- Admin Statistics -->
+                <div id="admin-stats" class="admin-stats">
+                    <!-- Stats will be dynamically loaded here -->
+                </div>
+
+                <!-- Products Management -->
+                <h2 class="section-title">Products Management</h2>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Location</th>
+                                <th>Seller</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Products will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Users Management -->
+                <h2 class="section-title" style="margin-top: 50px;">Users Management</h2>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Users will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Product Page -->
+    <div id="post-product-page" class="page" style="display: none;">
+        <div class="container">
+            <div class="post-product-container">
+                <h1>📦 Post Your Product</h1>
+                <p class="post-product-subtitle">Fill in the details below to list your product on FAN BUY AND SELL</p>
+                <form class="post-product-form" onsubmit="handlePostProduct(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-title">Product Title *</label>
+                            <input type="text" id="product-title" required placeholder="e.g., iPhone 14 Pro Max 256GB">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Price (UGX) *</label>
+                            <input type="number" id="product-price" required placeholder="e.g., 1200000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-category">Category *</label>
+                            <select id="product-category" required>
+                                <option value="">Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Vehicles">Vehicles</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Home & Furniture">Home & Furniture</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Books">Books</option>
+                                <option value="Services">Services</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-location">Location *</label>
+                            <select id="product-location" required>
+                                <option value="">Select Location</option>
+                                <option value="Kampala">Kampala</option>
+                                <option value="Entebbe">Entebbe</option>
+                                <option value="Jinja">Jinja</option>
+                                <option value="Mbale">Mbale</option>
+                                <option value="Gulu">Gulu</option>
+                                <option value="Mbarara">Mbarara</option>
+                                <option value="Arua">Arua</option>
+                                <option value="Fort Portal">Fort Portal</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-description">Product Description *</label>
+                        <textarea id="product-description" required rows="6" placeholder="Describe your product in detail. Include condition, features, specifications, and any other relevant information..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-image">Product Image URL</label>
+                        <input type="url" id="product-image" placeholder="https://example.com/product-image.jpg">
+                        <small style="color: #666; margin-top: 5px; display: block;">Leave blank to use a default image</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-phone">Phone Number *</label>
+                        <input type="tel" id="seller-phone" required placeholder="+256 7XX XXX XXX">
+                    </div>
+
+                    <button type="submit" class="submit-product-btn">🚀 Post Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#home">About Us</a>
+                <a href="#home">Categories</a>
+                <a href="#home">Contact</a>
+                <a href="#home">Privacy Policy</a>
+                <a href="#home">Terms of Service</a>
+            </div>
+            <p>&copy; 2024 FAN BUY AND SELL. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Your trusted marketplace in Uganda 🇺🇬</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

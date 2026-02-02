@@ -1,0 +1,6 @@
+127.0.0.1 - - [02/Feb/2026 19:16:54] "GET /?password=9f4037bb-3a19-4938-8a52-fb6b6544c0ad HTTP/1.1" 200 -
+172.16.0.1 - - [02/Feb/2026 19:16:55] "GET /?_gl=1*16ukj47*_gcl_au*ODE5MjA2NzkwLjE3NzAwNTc0MDM.*_ga*MjcyNDExMTg0LjE3NzAwNTczOTQ.*_ga_8NW18Q4WF2*czE3NzAwNTc0MDIkbzEkZzEkdDE3NzAwNTgzMzAkajYwJGwwJGg4Mjc4NTc0MDY.&password=9f4037bb-3a19-4938-8a52-fb6b6544c0ad HTTP/1.1" 200 -
+172.16.0.1 - - [02/Feb/2026 19:17:01] "GET /styles.css?password=9f4037bb-3a19-4938-8a52-fb6b6544c0ad HTTP/1.1" 200 -
+172.16.0.1 - - [02/Feb/2026 19:17:01] "GET /app.js?password=9f4037bb-3a19-4938-8a52-fb6b6544c0ad HTTP/1.1" 200 -
+172.16.0.1 - - [02/Feb/2026 19:17:02] code 404, message File not found
+172.16.0.1 - - [02/Feb/2026 19:17:02] "GET /favicon.ico?password=9f4037bb-3a19-4938-8a52-fb6b6544c0ad HTTP/1.1" 404 -
